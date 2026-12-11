@@ -1,0 +1,765 @@
+{
+    "$schema": "cards.schema.json",
+    "structure_types": {
+        "A": {
+            "name": "Agriculture",
+            "color": "#D4A017",
+            "description": "Produce food for the peasants"
+        },
+        "H": {
+            "name": "Housing",
+            "color": "#FF0000",
+            "description": "House the peasants"
+        },
+        "P": {
+            "name": "Production",
+            "color": "#CC5500",
+            "description": "Where the peasants work"
+        }
+    },
+    "terrain_types": {
+        "W": {
+            "name": "Water",
+            "color": "#1E6091",
+            "description": "A very wet place"
+        },
+        "G": {
+            "name": "Grassland",
+            "color": "#7CBA55",
+            "description": "Open flat land"
+        },
+        "F": {
+            "name": "Forest",
+            "color": "#38733B",
+            "description": "Woodlands and trees"
+        },
+        "M": {
+            "name": "Mountains",
+            "color": "#999999",
+            "description": "High and rocky terrain"
+        }
+    },
+    "cards": [
+        {
+            "type": "structure",
+            "name": "Lumber Mill",
+            "structure": "P",
+            "action_cost": 2,
+            "placement": {
+                "on": [ "F" ]
+            },
+            "score_rules": [
+                {
+                    "type": "base",
+                    "points": 2
+                },
+                {
+                    "type": "per",
+                    "subject": {
+                        "kind": "terrain",
+                        "include": [ "W" ]
+                    },
+                    "points": 2,
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                }
+            ],
+            "count": 4
+        },
+        {
+            "type": "structure",
+            "name": "House",
+            "structure": "H",
+            "action_cost": 1,
+            "placement": {
+                "on": [ "G", "F" ]
+            },
+            "score_rules": [
+                {
+                    "type": "base",
+                    "points": 1
+                },
+                {
+                    "type": "per",
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "P" ]
+                    },
+                    "points": 1,
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                },
+                {
+                    "type": "per",
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "H" ]
+                    },
+                    "points": 1,
+                    "range": 1,
+                    "shape": "cardinal"
+                }
+            ],
+            "count": 6
+        },
+        {
+            "type": "structure",
+            "name": "Farm",
+            "structure": "P",
+            "action_cost": 1,
+            "placement": {
+                "on": [ "G" ]
+            },
+            "score_rules": [
+                {
+                    "type": "base",
+                    "points": 1
+                },
+                {
+                    "type": "per",
+                    "subject": {
+                        "kind": "terrain",
+                        "include": [ "W" ]
+                    },
+                    "points": 1,
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                },
+                {
+                    "type": "per",
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "A" ]
+                    },
+                    "points": 1,
+                    "range": 1,
+                    "shape": "cardinal"
+                }
+            ],
+            "count": 6
+        },
+        {
+            "type": "structure",
+            "name": "Kelp Farm",
+            "structure": "A",
+            "action_cost": 1,
+            "placement": {
+                "on": [ "W" ]
+            },
+            "score_rules": [
+                {
+                    "type": "base",
+                    "points": -1
+                },
+                {
+                    "type": "per",
+                    "subject": {
+                        "kind": "terrain",
+                        "exclude": [ "W" ]
+                    },
+                    "points": 3,
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                },
+                {
+                    "type": "per",
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "A" ]
+                    },
+                    "points": 2,
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                }
+            ],
+            "count": 4
+        },
+        {
+            "type": "structure",
+            "name": "Orchard",
+            "structure": "A",
+            "action_cost": 2,
+            "placement": {
+                "on": [ "F" ]
+            },
+            "score_rules": [
+                {
+                    "type": "base",
+                    "points": 4
+                }
+            ],
+            "count": 4
+        },
+        {
+            "type": "structure",
+            "name": "Farm House",
+            "structure": "H",
+            "action_cost": 2,
+            "placement": {
+                "on": [ "F", "G" ]
+            },
+            "score_rules": [
+                {
+                    "type": "per",
+                    "points": 2,
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "A" ]
+                    },
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                }
+            ],
+            "count": 3
+        },
+        {
+            "type": "structure",
+            "name": "Windmill",
+            "structure": "P",
+            "action_cost": 2,
+            "placement": {
+                "on": [ "F", "M" ]
+            },
+            "score_rules": [
+                {
+                    "type": "base",
+                    "points": 3
+                },
+                {
+                    "type": "per",
+                    "points": 1,
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "A" ]
+                    },
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                },
+                {
+                    "type": "per",
+                    "points": 1,
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "P" ]
+                    },
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                }
+            ],
+            "count": 3
+        },
+        {
+            "type": "structure",
+            "name": "Mine",
+            "structure": "P",
+            "action_cost": 3,
+            "placement": {
+                "on": [ "M" ]
+            },
+            "score_rules": [
+                {
+                    "type": "base",
+                    "points": 2
+                },
+                {
+                    "type": "per",
+                    "points": 1,
+                    "subject": {
+                        "kind": "terrain",
+                        "include": [ "M" ]
+                    },
+                    "range": 1,
+                    "shape": "cardinal"
+                },
+                {
+                    "type": "per",
+                    "points": 3,
+                    "subject": {
+                        "kind": "terrain",
+                        "include": [ "W" ]
+                    },
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                },
+                {
+                    "type": "per",
+                    "points": -1,
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "P" ]
+                    },
+                    "range": 1,
+                    "shape": "cardinal"
+                }
+            ],
+            "count": 3
+        },
+        {
+            "type": "structure",
+            "name": "Water Mill",
+            "structure": "P",
+            "action_cost": 3,
+            "placement": {
+                "on": [ "F", "G" ],
+                "adjacent_to": [ "W" ]
+            },
+            "score_rules": [
+                {
+                    "type": "base",
+                    "points": 3
+                },
+                {
+                    "type": "per",
+                    "points": 3,
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "P" ]
+                    },
+                    "range": 1,
+                    "shape": "cardinal",
+                    "max": 1
+                }
+            ],
+            "count": 4
+        },
+        {
+            "type": "structure",
+            "name": "Port",
+            "structure": "H",
+            "action_cost": 3,
+            "placement": {
+                "on": [ "F", "G" ],
+                "adjacent_to": [ "W" ]
+            },
+            "score_rules": [
+                {
+                    "type": "base",
+                    "points": 2
+                },
+                {
+                    "type": "per",
+                    "points": 2,
+                    "subject": {
+                        "kind": "structure",
+                        "include": [ "P", "A" ]
+                    },
+                    "range": 1,
+                    "shape": "cardinal"
+                }
+            ],
+            "count": 4
+        },
+        {
+            "type": "terrain",
+            "name": "Meadows",
+            "action_cost": 3,
+            "terrain": {
+                "width": 2,
+                "height": 3,
+                "cells": [
+                    "G", null,
+                    "G", null,
+                    "G", "G"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Meadows",
+            "action_cost": 3,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "G", "G",
+                    "G", "G"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Meadows",
+            "action_cost": 3,
+            "terrain": {
+                "width": 2,
+                "height": 3,
+                "cells": [
+                    "G", null,
+                    "G", "G",
+                    null, "G"
+                ]
+            },
+            "count": 2
+        },
+        {
+            "type": "terrain",
+            "name": "Grass",
+            "action_cost": 1,
+            "terrain": {
+                "width": 1,
+                "height": 1,
+                "cells": [
+                    "G"
+                ]
+            },
+            "count": 4
+        },
+        {
+            "type": "terrain",
+            "name": "Plateau",
+            "action_cost": 3,
+            "terrain": {
+                "width": 3,
+                "height": 3,
+                "cells": [
+                    null, "F", null,
+                    "F",  "M", "F",
+                    null, "F", null
+                ]
+            },
+            "count": 2
+        },
+        {
+            "type": "terrain",
+            "name": "Island",
+            "action_cost": 3,
+            "terrain": {
+                "width": 3,
+                "height": 3,
+                "cells": [
+                    null, "W", null,
+                    "W",  "G", "W",
+                    null, "W", null
+                ]
+            },
+            "count": 2
+        },
+        {
+            "type": "terrain",
+            "name": "Glade",
+            "action_cost": 3,
+            "terrain": {
+                "width": 3,
+                "height": 3,
+                "cells": [
+                    null, "F", null,
+                    "F",  "G", "F",
+                    null, "F", null
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Valley",
+            "action_cost": 2,
+            "terrain": {
+                "width": 3,
+                "height": 1,
+                "cells": [
+                    "M", "G", "M"
+                ]
+            },
+            "count": 3
+        },
+        {
+            "type": "terrain",
+            "name": "River Valley",
+            "action_cost": 2,
+            "terrain": {
+                "width": 3,
+                "height": 1,
+                "cells": [
+                    "M", "W", "M"
+                ]
+            },
+            "count": 2
+        },
+        {
+            "type": "terrain",
+            "name": "River",
+            "action_cost": 3,
+            "terrain": {
+                "width": 3,
+                "height": 3,
+                "cells": [
+                    "W", null, null,
+                    "W", null, null,
+                    "W", "W",  "W"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "River",
+            "action_cost": 3,
+            "terrain": {
+                "width": 4,
+                "height": 2,
+                "cells": [
+                    "W",  "W", null, null,
+                    null, "W", "W",  "W"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Stream",
+            "action_cost": 2,
+            "terrain": {
+                "width": 3,
+                "height": 1,
+                "cells": [
+                    "W", "W",  "W"
+                ]
+            },
+            "count": 2
+        },
+        {
+            "type": "terrain",
+            "name": "Stream",
+            "action_cost": 2,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "W",  "W",
+                    null, "W"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Lake",
+            "action_cost": 2,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "W", "W",
+                    "W", "W"
+                ]
+            },
+            "count": 2
+        },
+        {
+            "type": "terrain",
+            "name": "Pond",
+            "action_cost": 1,
+            "terrain": {
+                "width": 1,
+                "height": 1,
+                "cells": [
+                    "W"
+                ]
+            },
+            "count": 3
+        },
+        {
+            "type": "terrain",
+            "name": "Mountain Range",
+            "action_cost": 2,
+            "terrain": {
+                "width": 3,
+                "height": 1,
+                "cells": [
+                    "M", "M",  "M"
+                ]
+            },
+            "count": 2
+        },
+        {
+            "type": "terrain",
+            "name": "Mountain Range",
+            "action_cost": 2,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "M",  "M",
+                    null, "M"
+                ]
+            },
+            "count": 2
+        },
+        {
+            "type": "terrain",
+            "name": "Mountain",
+            "action_cost": 1,
+            "terrain": {
+                "width": 1,
+                "height": 1,
+                "cells": [
+                    "M"
+                ]
+            },
+            "count": 6
+        },
+        {
+            "type": "terrain",
+            "name": "Steppes",
+            "action_cost": 3,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "M",  "G",
+                    "G", "M"
+                ]
+            },
+            "count": 3
+        },
+        {
+            "type": "terrain",
+            "name": "Woodlands",
+            "action_cost": 3,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "F",  "G",
+                    "G", "F"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Woodlands",
+            "action_cost": 3,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "F", null,
+                    "G", "F"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Woodlands",
+            "action_cost": 3,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "G", null,
+                    "F", "G"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Forest",
+            "action_cost": 3,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "F", "F",
+                    "F", "F"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Forest",
+            "action_cost": 3,
+            "terrain": {
+                "width": 3,
+                "height": 2,
+                "cells": [
+                    "F",  "F",  null,
+                    "F",  null, "F"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Forest Edge",
+            "action_cost": 3,
+            "terrain": {
+                "width": 3,
+                "height": 2,
+                "cells": [
+                    "G", "G", null,
+                    "F", "F", "F"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Forest Edge",
+            "action_cost": 3,
+            "terrain": {
+                "width": 3,
+                "height": 2,
+                "cells": [
+                    "F", "G", null,
+                    "F", "G", "G"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Forest Edge",
+            "action_cost": 3,
+            "terrain": {
+                "width": 2,
+                "height": 2,
+                "cells": [
+                    "F", "G",
+                    "F", "G"
+                ]
+            },
+            "count": 1
+        },
+        {
+            "type": "terrain",
+            "name": "Grove",
+            "action_cost": 1,
+            "terrain": {
+                "width": 1,
+                "height": 1,
+                "cells": [
+                    "F"
+                ]
+            },
+            "count": 3
+        },
+        {
+            "type": "terrain",
+            "name": "Woods",
+            "action_cost": 2,
+            "terrain": {
+                "width": 2,
+                "height": 1,
+                "cells": [
+                    "F", "F"
+                ]
+            },
+            "count": 2
+        }
+    ]
+}
