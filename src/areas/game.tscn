@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://brsc5sy4sbt0a" path="res://ui/hand.tscn" id="7_sjjqm"]
 
 [sub_resource type="Environment" id="Environment_j8jgc"]
+ambient_light_source = 3
 ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="game" type="Node3D" unique_id=988747938]
