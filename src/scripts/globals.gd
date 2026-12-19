@@ -4,7 +4,11 @@ enum TileType {
 	FOREST,
 	MEADOW,
 	MOUNTAIN,
-	WATER
+	WATER,
+	AGRICULTURE,
+	HOUSING,
+	PRODUCTION,
+	NONE
 }
 
 enum GameState {
@@ -19,3 +23,5 @@ enum GameState {
 @export var tiles: Dictionary[Vector2, TileType] = {
 	Vector2(0, 0): TileType.MEADOW
 }
+
+@onready var deck: Array[Card_Data] = Load.load_cards()
