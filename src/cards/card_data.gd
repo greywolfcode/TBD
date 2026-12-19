@@ -1,7 +1,7 @@
 class_name Card_Data
 
-extends Node
+extends Resource
 
-var type: Globals.TileType
+var type: String
 var card_name: String
 var action_cost: int
